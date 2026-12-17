@@ -1,0 +1,693 @@
+{
+  "products": [
+    {
+      "id": 20,
+      "name": "PowerMatrix 3-in-1 20,000mAh Fast Charging Hub",
+      "slug": "powermatrix-3-in-1-20000mah-fast-charging-hub",
+      "description": "All-in-one charging power station with 65W GaN wall plug integrated directly into the powerbank, retractable cables, and multi-device fast delivery.",
+      "price": 4299,
+      "stock_quantity": 28,
+      "sku": "CF-PWR-005",
+      "category_id": 4,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.436Z",
+      "updated_at": "2026-12-17T10:50:06.436Z",
+      "category": {
+        "id": 4,
+        "name": "Powerbanks & Charging",
+        "slug": "powerbanks-charging",
+        "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+        "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.999Z"
+      },
+      "images": [
+        {
+          "id": 23,
+          "product_id": 20,
+          "image_url": "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "SolarTrek Rugged 20,000mAh Camping Powerbank",
+      "slug": "solartrek-rugged-20000mah-camping-powerbank",
+      "description": "Heavy-duty shockproof and IP67 waterproof outdoor battery pack with integrated solar panel, bright LED emergency flashlight, and dual USB output.",
+      "price": 4999,
+      "stock_quantity": 18,
+      "sku": "CF-PWR-004",
+      "category_id": 4,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.416Z",
+      "updated_at": "2026-12-17T10:50:06.416Z",
+      "category": {
+        "id": 4,
+        "name": "Powerbanks & Charging",
+        "slug": "powerbanks-charging",
+        "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+        "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.999Z"
+      },
+      "images": [
+        {
+          "id": 22,
+          "product_id": 19,
+          "image_url": "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "PocketCharge Slim 5,000mAh Ultra-Thin Card Powerbank",
+      "slug": "pocketcharge-slim-5000mah-ultra-thin-card-powerbank",
+      "description": "Razor-thin 8.5mm aluminum profile that easily slips into your pocket or wallet, featuring built-in USB-C cable and fast charge protection.",
+      "price": 1899,
+      "stock_quantity": 50,
+      "sku": "CF-PWR-003",
+      "category_id": 4,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.396Z",
+      "updated_at": "2026-12-17T10:50:06.396Z",
+      "category": {
+        "id": 4,
+        "name": "Powerbanks & Charging",
+        "slug": "powerbanks-charging",
+        "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+        "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.999Z"
+      },
+      "images": [
+        {
+          "id": 21,
+          "product_id": 18,
+          "image_url": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "MagSnap 10,000mAh Magnetic Wireless Powerbank",
+      "slug": "magsnap-10000mah-magnetic-wireless-powerbank",
+      "description": "Snaps magnetically to the back of iPhone and Qi2 phones for 15W wireless charging, with foldable kickstand and 20W USB-C bidirectional port.",
+      "price": 3499,
+      "stock_quantity": 35,
+      "sku": "CF-PWR-002",
+      "category_id": 4,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.375Z",
+      "updated_at": "2026-12-17T10:50:06.375Z",
+      "category": {
+        "id": 4,
+        "name": "Powerbanks & Charging",
+        "slug": "powerbanks-charging",
+        "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+        "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.999Z"
+      },
+      "images": [
+        {
+          "id": 20,
+          "product_id": 17,
+          "image_url": "https://images.unsplash.com/photo-1622445262464-84b1456045b6?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "VoltForge 25,000mAh 140W PD3.1 Laptop Powerbank",
+      "slug": "voltforge-25000mah-140w-laptop-powerbank",
+      "description": "High-capacity power station delivering 140W single-port PD fast charging for MacBook Pro, laptops, phones, and tablets with interactive digital smart OLED screen.",
+      "price": 6999,
+      "stock_quantity": 22,
+      "sku": "CF-PWR-001",
+      "category_id": 4,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.353Z",
+      "updated_at": "2026-12-17T10:50:06.353Z",
+      "category": {
+        "id": 4,
+        "name": "Powerbanks & Charging",
+        "slug": "powerbanks-charging",
+        "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+        "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.999Z"
+      },
+      "images": [
+        {
+          "id": 19,
+          "product_id": 16,
+          "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "FlexTouch 360 2-in-1 Convertible Laptop",
+      "slug": "flextouch-360-2-in-1-convertible-laptop",
+      "description": "360-degree geared hinge that converts from laptop to tablet mode, 14\" FHD Touch display with stylus pen, AMD Ryzen 7, and 16GB RAM.",
+      "price": 69999,
+      "stock_quantity": 12,
+      "sku": "CF-LAP-005",
+      "category_id": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.333Z",
+      "updated_at": "2026-12-17T10:50:06.333Z",
+      "category": {
+        "id": 2,
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+        "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.985Z"
+      },
+      "images": [
+        {
+          "id": 18,
+          "product_id": 15,
+          "image_url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "DuoScreen Infinity Pro Dual 14\" Touch Laptop",
+      "slug": "duoscreen-infinity-pro-dual-14-touch-laptop",
+      "description": "Innovative dual 14\" OLED touchscreen displays with detachable magnetic Bluetooth keyboard, built-in kickstand, and active stylus support.",
+      "price": 124999,
+      "stock_quantity": 4,
+      "sku": "CF-LAP-004",
+      "category_id": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.311Z",
+      "updated_at": "2026-12-17T10:50:06.311Z",
+      "category": {
+        "id": 2,
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+        "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.985Z"
+      },
+      "images": [
+        {
+          "id": 17,
+          "product_id": 14,
+          "image_url": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "ZenBook Carbon 14\" Ultra-Slim Laptop",
+      "slug": "zenbook-carbon-14-ultra-slim-laptop",
+      "description": "Weighing just 990 grams with Intel Core Ultra 7 processor, 16GB LPDDR5X RAM, 2.8K OLED display, and 18-hour battery life.",
+      "price": 89999,
+      "stock_quantity": 15,
+      "sku": "CF-LAP-003",
+      "category_id": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.290Z",
+      "updated_at": "2026-12-17T10:50:06.290Z",
+      "category": {
+        "id": 2,
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+        "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.985Z"
+      },
+      "images": [
+        {
+          "id": 16,
+          "product_id": 13,
+          "image_url": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "CyberBlade 15.6\" RTX 4080 Gaming Laptop",
+      "slug": "cyberblade-15-6-rtx-4080-gaming-laptop",
+      "description": "Intel Core i9-14900HX, NVIDIA GeForce RTX 4080 12GB GDDR6, 32GB DDR5 RAM, 2TB SSD, and 240Hz QHD G-Sync IPS panel.",
+      "price": 189999,
+      "stock_quantity": 5,
+      "sku": "CF-LAP-002",
+      "category_id": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.269Z",
+      "updated_at": "2026-12-17T10:50:06.269Z",
+      "category": {
+        "id": 2,
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+        "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.985Z"
+      },
+      "images": [
+        {
+          "id": 15,
+          "product_id": 12,
+          "image_url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "AeroBook Titanium 16\" Creator Workstation",
+      "slug": "aerobook-titanium-16-creator-workstation",
+      "description": "M3 Pro chip, 32GB unified RAM, 1TB NVMe SSD, and 3.2K 120Hz Mini-LED Liquid Retina display engineered for developers and video creators.",
+      "price": 149999,
+      "stock_quantity": 8,
+      "sku": "CF-LAP-001",
+      "category_id": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.242Z",
+      "updated_at": "2026-12-17T10:50:06.242Z",
+      "category": {
+        "id": 2,
+        "name": "Laptops & Computers",
+        "slug": "laptops-computers",
+        "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+        "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.985Z"
+      },
+      "images": [
+        {
+          "id": 13,
+          "product_id": 11,
+          "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        },
+        {
+          "id": 14,
+          "product_id": 11,
+          "image_url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=800&auto=format&fit=crop&q=80",
+          "is_primary": false,
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "AcousticBar Hi-Res Wireless Neckband",
+      "slug": "acousticbar-hi-res-wireless-neckband",
+      "description": "Ultra-flexible silicone neckband with magnetic earbuds, LDAC high-resolution audio streaming, dual-device pairing, and vibration call alerts.",
+      "price": 3299,
+      "stock_quantity": 40,
+      "sku": "CF-AUD-005",
+      "category_id": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.221Z",
+      "updated_at": "2026-12-17T10:50:06.221Z",
+      "category": {
+        "id": 1,
+        "name": "Audio & Headphones",
+        "slug": "audio-headphones",
+        "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+        "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.978Z"
+      },
+      "images": [
+        {
+          "id": 12,
+          "product_id": 10,
+          "image_url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "PulseWave Sport Waterproof Earphones (IPX8)",
+      "slug": "pulsewave-sport-waterproof-earphones",
+      "description": "Rugged waterproof in-ear sport earphones with secure ear-hooks, ambient sound pass-through, and 12-hour continuous workout playback.",
+      "price": 4499,
+      "stock_quantity": 30,
+      "sku": "CF-AUD-004",
+      "category_id": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.200Z",
+      "updated_at": "2026-12-17T10:50:06.200Z",
+      "category": {
+        "id": 1,
+        "name": "Audio & Headphones",
+        "slug": "audio-headphones",
+        "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+        "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.978Z"
+      },
+      "images": [
+        {
+          "id": 11,
+          "product_id": 9,
+          "image_url": "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "StudioAcoustics Reference Open-Back Headphones",
+      "slug": "studioacoustics-reference-open-back-headphones",
+      "description": "Open-back planar magnetic headphones engineered for mixing and critical listening with unmatched soundstage width and flat frequency response.",
+      "price": 29999,
+      "stock_quantity": 6,
+      "sku": "CF-AUD-003",
+      "category_id": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.179Z",
+      "updated_at": "2026-12-17T10:50:06.179Z",
+      "category": {
+        "id": 1,
+        "name": "Audio & Headphones",
+        "slug": "audio-headphones",
+        "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+        "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.978Z"
+      },
+      "images": [
+        {
+          "id": 10,
+          "product_id": 8,
+          "image_url": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "SoundPod Air ANC True Wireless Earbuds",
+      "slug": "soundpod-air-anc-true-wireless-earbuds",
+      "description": "Studio sound in your pocket with adaptive spatial audio, head tracking, active noise cancellation, wireless Qi charging case, and IPX5 sweat resistance.",
+      "price": 9999,
+      "stock_quantity": 25,
+      "sku": "CF-AUD-002",
+      "category_id": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.159Z",
+      "updated_at": "2026-12-17T10:50:06.159Z",
+      "category": {
+        "id": 1,
+        "name": "Audio & Headphones",
+        "slug": "audio-headphones",
+        "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+        "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.978Z"
+      },
+      "images": [
+        {
+          "id": 9,
+          "product_id": 7,
+          "image_url": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "FlowSound Nova Pro Wireless ANC Headphones",
+      "slug": "flowsound-nova-pro-wireless-anc-headphones",
+      "description": "Experience pure acoustic excellence with 40mm beryllium drivers, active hybrid noise cancellation (ANC), 45-hour battery life, and ultra-plush memory foam earcups.",
+      "price": 18999,
+      "stock_quantity": 14,
+      "sku": "CF-AUD-001",
+      "category_id": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.133Z",
+      "updated_at": "2026-12-17T10:50:06.133Z",
+      "category": {
+        "id": 1,
+        "name": "Audio & Headphones",
+        "slug": "audio-headphones",
+        "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+        "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.978Z"
+      },
+      "images": [
+        {
+          "id": 7,
+          "product_id": 6,
+          "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        },
+        {
+          "id": 8,
+          "product_id": 6,
+          "image_url": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&auto=format&fit=crop&q=80",
+          "is_primary": false,
+          "display_order": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "AeroSlim Compact Flagship 5G (128GB)",
+      "slug": "aeroslim-compact-flagship-5g",
+      "description": "Ergonomic one-handed compact design weighing just 165g with flagship processor, IP68 water resistance, and crisp 6.1\" OLED display.",
+      "price": 49999,
+      "stock_quantity": 19,
+      "sku": "CF-MOB-005",
+      "category_id": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.112Z",
+      "updated_at": "2026-12-17T10:57:36.983Z",
+      "category": {
+        "id": 3,
+        "name": "Mobile & Smartphones",
+        "slug": "mobile-smartphones",
+        "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+        "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.992Z"
+      },
+      "images": [
+        {
+          "id": 6,
+          "product_id": 5,
+          "image_url": "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Apex Gaming Phone 165Hz RGB Edition (512GB)",
+      "slug": "apex-gaming-phone-165hz-rgb-edition",
+      "description": "High-performance mobile gaming monster with 165Hz AMOLED, built-in active cooling fan, ultrasonic shoulder triggers, and 6000mAh dual-cell battery.",
+      "price": 59999,
+      "stock_quantity": 10,
+      "sku": "CF-MOB-004",
+      "category_id": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.092Z",
+      "updated_at": "2026-12-17T10:50:06.092Z",
+      "category": {
+        "id": 3,
+        "name": "Mobile & Smartphones",
+        "slug": "mobile-smartphones",
+        "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+        "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.992Z"
+      },
+      "images": [
+        {
+          "id": 5,
+          "product_id": 4,
+          "image_url": "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "PixelCraft Pro 120Hz Studio Phone (128GB)",
+      "slug": "pixelcraft-pro-120hz-studio-phone",
+      "description": "Pro-grade computational photography with dedicated Tensor AI chip, 50MP triple lens system, and clean stock Android interface.",
+      "price": 64999,
+      "stock_quantity": 12,
+      "sku": "CF-MOB-003",
+      "category_id": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.072Z",
+      "updated_at": "2026-12-17T10:50:06.072Z",
+      "category": {
+        "id": 3,
+        "name": "Mobile & Smartphones",
+        "slug": "mobile-smartphones",
+        "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+        "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.992Z"
+      },
+      "images": [
+        {
+          "id": 4,
+          "product_id": 3,
+          "image_url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "NovaFold Dual-Screen 5G (512GB)",
+      "slug": "novafold-dual-screen-5g",
+      "description": "Next-gen foldable phone with 7.6\" flexible OLED main screen and 6.2\" cover display, Armor Aluminum hinge, and multitask stylus support.",
+      "price": 129999,
+      "stock_quantity": 8,
+      "sku": "CF-MOB-002",
+      "category_id": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.051Z",
+      "updated_at": "2026-12-17T10:50:06.051Z",
+      "category": {
+        "id": 3,
+        "name": "Mobile & Smartphones",
+        "slug": "mobile-smartphones",
+        "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+        "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.992Z"
+      },
+      "images": [
+        {
+          "id": 3,
+          "product_id": 2,
+          "image_url": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "TitanPro 5G Ultra Flagship (256GB)",
+      "slug": "titanpro-5g-ultra-flagship",
+      "description": "6.8\" 120Hz Dynamic AMOLED 2X display, Snapdragon 8 Gen 3, 200MP Quad Camera with 100x Space Zoom, titanium frame, and 5000mAh all-day battery.",
+      "price": 74999,
+      "stock_quantity": 15,
+      "sku": "CF-MOB-001",
+      "category_id": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-17T10:50:06.021Z",
+      "updated_at": "2026-12-17T10:50:06.021Z",
+      "category": {
+        "id": 3,
+        "name": "Mobile & Smartphones",
+        "slug": "mobile-smartphones",
+        "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+        "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+        "created_at": "2026-12-17T10:50:05.992Z"
+      },
+      "images": [
+        {
+          "id": 1,
+          "product_id": 1,
+          "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&auto=format&fit=crop&q=80",
+          "is_primary": true,
+          "display_order": 0
+        },
+        {
+          "id": 2,
+          "product_id": 1,
+          "image_url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&auto=format&fit=crop&q=80",
+          "is_primary": false,
+          "display_order": 1
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Audio & Headphones",
+      "slug": "audio-headphones",
+      "description": "Premium noise-canceling headphones, earbuds, and studio-grade sound systems.",
+      "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:05.978Z",
+      "_count": {
+        "products": 5
+      }
+    },
+    {
+      "id": 2,
+      "name": "Laptops & Computers",
+      "slug": "laptops-computers",
+      "description": "Ultra-portable laptops, workstation setups, and high-performance gaming rigs.",
+      "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:05.985Z",
+      "_count": {
+        "products": 5
+      }
+    },
+    {
+      "id": 3,
+      "name": "Mobile & Smartphones",
+      "slug": "mobile-smartphones",
+      "description": "Flagship 5G smartphones, foldables, and pro creator mobile devices.",
+      "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:05.992Z",
+      "_count": {
+        "products": 5
+      }
+    },
+    {
+      "id": 4,
+      "name": "Powerbanks & Charging",
+      "slug": "powerbanks-charging",
+      "description": "High-capacity 140W laptop powerbanks, magnetic wireless batteries, and fast chargers.",
+      "image_url": "https://images.unsplash.com/photo-1609592424364-6dfd1a1bca26?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:05.999Z",
+      "_count": {
+        "products": 5
+      }
+    },
+    {
+      "id": 5,
+      "name": "Smart Wearables",
+      "slug": "smart-wearables",
+      "description": "Fitness trackers, health monitoring smartwatches, and next-gen wearables.",
+      "image_url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:06.006Z",
+      "_count": {
+        "products": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Gaming Gear",
+      "slug": "gaming-gear",
+      "description": "Mechanical keyboards, ultra-precise mice, and immersive gaming setups.",
+      "image_url": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80",
+      "created_at": "2026-12-17T10:50:06.013Z",
+      "_count": {
+        "products": 0
+      }
+    }
+  ]
+}

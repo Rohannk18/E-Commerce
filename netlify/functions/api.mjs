@@ -1,3 +1,4 @@
+import { preview } from '../lib/preview.mjs';
 import { getConnectionString } from '@netlify/database';
 import serverless from 'serverless-http';
 import prisma from '@prisma/client';
@@ -40,6 +41,10 @@ export default async function handler(request, context) {
       requestContext: { http: { method: request.method, sourceIp: context.ip } },
       headers, body, isBase64Encoded: false,
     }, {});
+    if (result.statusCode >= 500 && request.method === 'GET') {
+      const fallback = preview(path, url.searchParams);
+      if (fallback) return fallback;
+    }
     const outgoing = new Headers(result.headers);
     for (const cookie of result.cookies || []) outgoing.append('Set-Cookie', cookie);
     const empty = [204, 304].includes(result.statusCode) || request.method === 'HEAD';
@@ -47,7 +52,15 @@ export default async function handler(request, context) {
       { status: result.statusCode, headers: outgoing });
   } catch (error) {
     console.error('Store function unavailable', error.name, error.code);
-    return Response.json({ success: false, message: 'Store temporarily unavailable.' },
+    if (request.method === 'GET') {
+      const fallback = preview(path, url.searchParams);
+      if (fallback) return fallback;
+    }
+    const reason = !process.env.NETLIFY_DB_URL ? 'database-unconfigured'
+      : /^P[0-9]{4}$/.test(error.code || error.errorCode) ? error.code || error.errorCode
+      : error.name === 'PrismaClientInitializationError' ? 'client-initialization' : 'startup';
+    return Response.json({ success: false, ...(path === '/api/health' ? { reason } : {}),
+      message: 'Sign-in and ordering are temporarily unavailable.' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
 }
