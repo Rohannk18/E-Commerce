@@ -206,7 +206,7 @@ export const updateOrderStatus = async (
                 : product.status;
 
             await tx.product.update({
-              where: { id: item.product_id },
+              where: { id: item.product_id, stock_quantity: product.stock_quantity, status: product.status, price: product.price },
               data: {
                 stock_quantity: restoredStock,
                 status: restoredStatus,

@@ -43,3 +43,5 @@ Thumbs.db
 
 # System Generated
 .system_generated/
+
+prisma/netlify.prisma

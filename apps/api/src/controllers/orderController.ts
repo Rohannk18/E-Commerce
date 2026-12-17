@@ -139,7 +139,7 @@ export const checkoutOrder = async (
 
         // Atomically decrement stock
         await tx.product.update({
-          where: { id: item.product_id },
+          where: { id: item.product_id, stock_quantity: freshProduct.stock_quantity, status: freshProduct.status, price: freshProduct.price },
           data: {
             stock_quantity: updatedStock,
             status: newStatus,
@@ -348,7 +348,7 @@ export const cancelOrder = async (
               : product.status;
 
           await tx.product.update({
-            where: { id: item.product_id },
+            where: { id: item.product_id, stock_quantity: product.stock_quantity, status: product.status, price: product.price },
             data: {
               stock_quantity: restoredStock,
               status: restoredStatus,

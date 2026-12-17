@@ -58,7 +58,7 @@ app.use(errorHandler);
 
 const PORT = config.port;
 
-if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL && !process.env.COMMERCE_FUNCTION) {
   app.listen(PORT, () => {
     console.log(`🚀 CommerceFlow API server running on http://localhost:${PORT}`);
     console.log(`📡 Connected to database with environment: ${config.nodeEnv}`);

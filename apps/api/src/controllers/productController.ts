@@ -46,9 +46,9 @@ export const getProducts = async (
     if (q && typeof q === 'string' && q.trim()) {
       const searchTerm = q.trim();
       where.OR = [
-        { name: { contains: searchTerm } },
-        { description: { contains: searchTerm } },
-        { sku: { contains: searchTerm } },
+        { name: { contains: searchTerm, ...(process.env.COMMERCE_FUNCTION ? { mode: 'insensitive' } : {}) } },
+        { description: { contains: searchTerm, ...(process.env.COMMERCE_FUNCTION ? { mode: 'insensitive' } : {}) } },
+        { sku: { contains: searchTerm, ...(process.env.COMMERCE_FUNCTION ? { mode: 'insensitive' } : {}) } },
       ];
     }
 

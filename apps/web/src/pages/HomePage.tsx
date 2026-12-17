@@ -26,12 +26,15 @@ export const HomePage: React.FC = () => {
       try {
         const [catRes, prodRes] = await Promise.all([
           api.get('/categories'),
-          api.get('/products?limit=8&inStock=true'),
+          api.get('/products?limit=24&inStock=true'),
         ]);
 
-        if (catRes.data?.categories) setCategories(catRes.data.categories);
+        if (catRes.data?.categories) setCategories(catRes.data.categories.filter((cat: CategoryDTO) => cat._count?.products !== 0));
         if (prodRes.data?.products) {
-          setFeaturedProducts(prodRes.data.products);
+          const available: ProductDTO[] = prodRes.data.products;
+          const focus = available.find(p => p.sku === 'CF-AUD-001');
+          const picks = [...new Map(available.map(p => [p.category_id, p])).values()];
+          setFeaturedProducts([...new Set([...(focus ? [focus] : []), ...picks, ...available])].slice(0, 8));
           // Find low stock products for urgency section
           const lowStock = prodRes.data.products.filter(
             (p: ProductDTO) => p.stock_quantity > 0 && p.stock_quantity <= 5
@@ -85,7 +88,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {categories.map((cat) => (
             <Link
               key={cat.id}

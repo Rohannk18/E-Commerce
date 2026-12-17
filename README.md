@@ -30,3 +30,9 @@ Serve apps/web/dist and forward /api to the Express service before applying the 
 ## API changes
 
 Login and registration now set an HttpOnly cookie. Send requests with credentials. Registration always creates a customer. Use GET /api/cart before checkout. POST /api/orders/checkout expects the six shipping fields, payment_method COD, expected_total and expected_items containing the cart row id, quantity and unit price for each item. After a conflict, reload the cart and ask the shopper to review it. If a response is lost, check order history before resubmitting.
+
+## Netlify publication
+
+The public portfolio URL is https://ecommerce187.netlify.app/. Deploy from main with the repository root as base and the build settings in netlify.toml. The Netlify build generates a PostgreSQL client in the build environment, compiles Express and publishes the web bundle. Run this build in an isolated checkout. Normal local development uses SQLite.
+
+The migration directory creates the schema, a persistent signing key and starter inventory only. No local identities or transactions are transferred. A private JWT_SECRET function environment variable can override the generated key. Keep secrets out of VITE_ variables. The first store administrator must be provisioned by a trusted operator after verifying account ownership. Never promote an account based solely on its email address.

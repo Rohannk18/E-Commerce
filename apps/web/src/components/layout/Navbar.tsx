@@ -75,8 +75,8 @@ export const Navbar: React.FC = () => {
             <Link to="/products?categoryId=2" className="hover:text-indigo-600 transition">
               Laptops
             </Link>
-            <Link to="/products?categoryId=5" className="hover:text-indigo-600 transition">
-              Gaming
+            <Link to="/products?categoryId=3" className="hover:text-indigo-600 transition">
+              Phones
             </Link>
           </nav>
 
