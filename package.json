@@ -19,7 +19,7 @@
     "db:push": "npx prisma db push --schema=./prisma/schema.prisma",
     "db:seed": "npx tsx prisma/seed.ts",
     "db:generate": "npx prisma generate --schema=./prisma/schema.prisma",
-    "build:netlify": "node scripts/netlify-prisma.cjs && npm run build:api && npm run build:web && node -e \"require('fs').cpSync('apps/web/dist','dist',{recursive:true})\""
+    "build:netlify": "node scripts/netlify-prisma.cjs && npm --prefix apps/api run build:netlify && npm run build:web && node -e \"require('fs').cpSync('apps/web/dist','dist',{recursive:true})\""
   },
   "dependencies": {
     "@netlify/database": "^2.0.4",

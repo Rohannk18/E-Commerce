@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module';
+import { createApp } from '../lib/runtime.mjs';
 import { signingKey } from '../lib/bootstrap.mjs';
 import { preview } from '../lib/preview.mjs';
 import { getDatabase } from '@netlify/database';
@@ -23,8 +23,7 @@ async function initialize() {
   } finally {
     await database.pool.end();
   }
-  const requireApp = createRequire(import.meta.url);
-  const app = requireApp(process.cwd() + '/apps/api/dist/server.js');
+  const app = createApp();
   return serverless(app);
 }
 

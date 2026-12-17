@@ -7,6 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "build": "tsc --noEmit && node build.cjs",
+    "build:netlify": "tsc --noEmit && node build.cjs --netlify",
     "db:generate": "prisma generate --schema=../../prisma/schema.prisma"
   },
   "dependencies": {
