@@ -1,3 +1,4 @@
+import { signingKey } from '../lib/bootstrap.mjs';
 import { preview } from '../lib/preview.mjs';
 import { getDatabase } from '@netlify/database';
 import serverless from 'serverless-http';
@@ -14,9 +15,7 @@ async function initialize() {
   process.env.COMMERCE_FUNCTION = 'true';
   // Use Netlify's driver for the bootstrap query so it uses the site's search path.
   try {
-    const { rows: [key] } = await database.pool.query(
-      'SELECT secret, current_schema() AS namespace FROM "StoreSigningKey" WHERE id = 1'
-    );
+    const key = await signingKey(database.pool);
     process.env.JWT_SECRET ||= key.secret;
     if (key.namespace) url.searchParams.set('schema', key.namespace);
     process.env.DATABASE_URL = url.href;

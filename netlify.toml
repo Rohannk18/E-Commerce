@@ -9,4 +9,4 @@
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["@prisma/client", "@netlify/database", "serverless-http"]
-  included_files = ["node_modules/.prisma/client/**"]
+  included_files = ["node_modules/.prisma/client/**", "netlify/database/migrations/*.sql"]
