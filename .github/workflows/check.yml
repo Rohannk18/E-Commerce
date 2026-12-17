@@ -14,3 +14,4 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm audit --audit-level=high
+      - run: npm run build:api

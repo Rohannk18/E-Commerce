@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
-    "build": "tsc && node -e \"const fs=require('fs'); if (!fs.existsSync('dist')) fs.mkdirSync('dist'); fs.copyFileSync('public/index.html', 'dist/index.html');\"",
-    "db:generate": "node -e \"process.exit(0)\""
+    "build": "tsc --noEmit && node build.cjs",
+    "db:generate": "prisma generate --schema=../../prisma/schema.prisma"
   },
   "dependencies": {
     "@commerceflow/shared": "*",
@@ -29,6 +29,7 @@
     "@types/node": "^22.9.0",
     "prisma": "^5.22.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "esbuild": "0.28.2"
   }
 }
