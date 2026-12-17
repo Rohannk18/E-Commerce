@@ -2,6 +2,13 @@ import { Request, Response, NextFunction } from 'express';
 import prisma from '../config/prisma';
 import { ProductStatus } from '@commerceflow/shared';
 
+function invalidProductValues({ price, stock_quantity, status }: Request['body']) {
+  return (price !== undefined && (typeof price !== 'number' || !Number.isFinite(price) ||
+      price <= 0 || price > 1e9 || Number(price.toFixed(2)) !== price)) ||
+    (stock_quantity !== undefined && (!Number.isInteger(stock_quantity) || stock_quantity < 0 || stock_quantity > 1e9)) ||
+    (status !== undefined && !['ACTIVE', 'INACTIVE', 'OUT_OF_STOCK'].includes(status));
+}
+
 export const getProducts = async (
   req: Request,
   res: Response,
@@ -28,7 +35,7 @@ export const getProducts = async (
     const where: any = {};
 
     // For customers, only active products (or explicitly filtered if admin)
-    if (status) {
+    if (req.user?.role === 'ADMIN' && typeof status === 'string' && status) {
       if (status !== 'ALL') {
         where.status = status;
       }
@@ -138,7 +145,7 @@ export const getProductById = async (
       },
     });
 
-    if (!product) {
+    if (!product || (product.status === 'INACTIVE' && req.user?.role !== 'ADMIN')) {
       res.status(404).json({ success: false, message: 'Product not found.' });
       return;
     }
@@ -174,6 +181,11 @@ export const createProduct = async (
       status = 'ACTIVE',
       images = [],
     } = req.body;
+
+    if (invalidProductValues(req.body)) {
+      res.status(400).json({ success: false, message: 'Check price, stock quantity and product status.' });
+      return;
+    }
 
     if (!name || !price || !category_id || !sku) {
       res.status(400).json({
@@ -288,6 +300,11 @@ export const updateProduct = async (
       images,
     } = req.body;
 
+    if (invalidProductValues(req.body)) {
+      res.status(400).json({ success: false, message: 'Check price, stock quantity and product status.' });
+      return;
+    }
+
     const existing = await prisma.product.findUnique({
       where: { id },
       include: { images: true },
@@ -360,7 +377,7 @@ export const updateProduct = async (
       }
 
       return tx.product.update({
-        where: { id },
+        where: { id, updated_at: existing.updated_at },
         data: dataToUpdate,
         include: {
           category: true,

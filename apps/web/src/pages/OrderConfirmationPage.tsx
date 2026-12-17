@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { useLocation, useParams, Link } from 'react-router-dom';
-import confetti from 'canvas-confetti';
+import { useParams, Link } from 'react-router-dom';
+import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import { OrderDTO } from '@commerceflow/shared';
 import { OrderTimeline } from '../components/orders/OrderTimeline';
 import { OrderStatusBadge, PaymentStatusBadge } from '../components/orders/OrderStatusBadge';
@@ -8,21 +9,23 @@ import { CheckCircle2, Package, ArrowRight, Home, ShieldCheck } from 'lucide-rea
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderNumber } = useParams<{ orderNumber: string }>();
-  const location = useLocation();
-  const order: OrderDTO | undefined = location.state?.order;
-
+  const { user, isLoading } = useAuth();
+  const [receipt, setReceipt] = React.useState<OrderDTO | null>();
   useEffect(() => {
-    // Fire festive celebration confetti!
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 },
-      });
-    } catch {
-      // Confetti fallback
+    let active = true;
+    setReceipt(undefined);
+    if (user) {
+      api.get('/orders').then(({data}) => {
+        if (active) setReceipt(data.orders.find((o: OrderDTO) => o.order_number === orderNumber) ?? null);
+      }).catch(() => { if (active) setReceipt(null); });
     }
-  }, []);
+    return () => { active = false; };
+  }, [user, orderNumber]);
+  if (isLoading || (user && receipt === undefined)) return <p role="status">Checking your order…</p>;
+  if (!user || !receipt || receipt.order_number !== orderNumber || receipt.user_id !== user.id) {
+    return <p role="alert" className="py-16 text-center">We couldn't verify this order. <Link className="underline" to={user ? '/orders' : '/auth'}>{user ? 'Check order history' : 'Sign in'}</Link></p>;
+  }
+  const order = receipt;
 
   return (
     <div className="max-w-4xl mx-auto py-10 px-4 space-y-8 animate-in fade-in">
@@ -34,13 +37,13 @@ export const OrderConfirmationPage: React.FC = () => {
 
         <div className="space-y-1">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-            Payment Verified & Stock Locked
+            {order.order_status}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight pt-2">
-            Thank you! Your order has been placed.
+            {order.order_status === 'CANCELLED' ? 'Order cancelled' : 'Order summary'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-            Order <span className="font-mono font-bold text-slate-800">#{orderNumber || order?.order_number}</span> has been confirmed and atomic inventory has been updated.
+            Order <span className="break-all font-mono font-bold text-slate-800">#{orderNumber || order?.order_number}</span>
           </p>
         </div>
 
@@ -114,7 +117,7 @@ export const OrderConfirmationPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex justify-between font-bold text-slate-900 pt-2 border-t border-slate-200 text-sm">
-                <span>Total Paid</span>
+                <span>Order total</span>
                 <span className="text-indigo-600 font-black">₹{order.total_amount.toLocaleString('en-IN')}</span>
               </div>
             </div>

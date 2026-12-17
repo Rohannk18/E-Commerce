@@ -7,6 +7,8 @@
     "packages/*"
   ],
   "scripts": {
+    "test": "node --require tsx/cjs --test scripts/commerce.test.cjs",
+    "check": "tsc -p apps/web --noEmit && tsc -p apps/api --noEmit && npm test && npm run build:web",
     "build": "npx prisma generate --schema=./prisma/schema.prisma && npm --prefix apps/web run build && node -e \"const fs=require('fs'); fs.cpSync('apps/web/dist', 'dist', {recursive: true});\"",
     "vercel-build": "npx prisma generate --schema=./prisma/schema.prisma && npm --prefix apps/web run build && node -e \"const fs=require('fs'); fs.cpSync('apps/web/dist', 'dist', {recursive: true});\"",
     "postinstall": "npx prisma generate --schema=./prisma/schema.prisma",
@@ -25,5 +27,8 @@
     "prisma": "^5.22.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "qs": "^6.16.1"
   }
 }

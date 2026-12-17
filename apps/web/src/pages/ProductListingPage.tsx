@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import { ProductDTO, CategoryDTO } from '@commerceflow/shared';
 import { ProductCard } from '../components/products/ProductCard';
@@ -9,6 +9,9 @@ import { Search, ChevronLeft, ChevronRight, PackageX } from 'lucide-react';
 export const ProductListingPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const [comparison, setComparison] = useState<ProductDTO[]>([]);
+  const [failed, setFailed] = useState(false);
+  const latestRequest = React.useRef(0);
   const [products, setProducts] = useState<ProductDTO[]>([]);
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -34,7 +37,9 @@ export const ProductListingPage: React.FC = () => {
   };
 
   const fetchProducts = useCallback(async () => {
+    const request = ++latestRequest.current;
     try {
+      setFailed(false);
       setIsLoading(true);
       const params = new URLSearchParams();
       if (q) params.set('q', q);
@@ -47,15 +52,16 @@ export const ProductListingPage: React.FC = () => {
       params.set('limit', '12');
 
       const res = await api.get(`/products?${params.toString()}`);
+      if (request !== latestRequest.current) return;
       if (res.data?.products) {
         setProducts(res.data.products);
         setTotalCount(res.data.pagination.total);
         setTotalPages(res.data.pagination.totalPages);
       }
     } catch (err) {
-      console.error('Failed to load products:', err);
+      if (request === latestRequest.current) setFailed(true);
     } finally {
-      setIsLoading(false);
+      if (request === latestRequest.current) setIsLoading(false);
     }
   }, [q, categoryId, minPrice, maxPrice, inStock, sort, page]);
 
@@ -150,7 +156,22 @@ export const ProductListingPage: React.FC = () => {
 
         {/* Product Grid */}
         <div className="lg:col-span-3 space-y-6">
-          {isLoading ? (
+          {comparison.length > 0 && (
+            <section className="bg-slate-950 rounded-2xl text-white p-5 space-y-4">
+              <div className="flex justify-between"><h2 className="font-bold">Compare products ({comparison.length}/3)</h2>
+                <button className="underline text-sm" onClick={() => setComparison([])}>Clear all</button>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {comparison.map(p => <article key={p.id} className="space-y-2 text-sm">
+                  <Link className="font-semibold underline" to={'/products/'+p.id}>{p.name}</Link>
+                  <p>₹{p.price.toLocaleString('en-IN')} · {p.stock_quantity ? 'In stock' : 'Sold out'}</p>
+                  <p className="text-slate-300">{p.description}</p>
+                  <button className="text-indigo-200 underline" onClick={() => setComparison(list => list.filter(i => i.id !== p.id))}>Remove</button>
+                </article>)}
+              </div>
+            </section>
+          )}
+          {failed ? <p role="alert">Could not load products. <button className="underline" onClick={fetchProducts}>Try again</button></p> : isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div
@@ -179,7 +200,18 @@ export const ProductListingPage: React.FC = () => {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <div key={product.id} className="flex flex-col gap-2">
+                    <ProductCard product={product} />
+                    <label className="flex items-center gap-2 text-sm px-2 py-1">
+                      <input type="checkbox" checked={comparison.some(p => p.id === product.id)}
+                        disabled={comparison.length >= 3 && !comparison.some(p => p.id === product.id)}
+                        onChange={e => {
+                          const add = e.target.checked;
+                          setComparison(list => add ? [...list, product].slice(0,3) : list.filter(p => p.id !== product.id));
+                        }} />
+                      Compare
+                    </label>
+                  </div>
                 ))}
               </div>
 

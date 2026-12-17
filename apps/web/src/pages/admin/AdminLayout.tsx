@@ -15,11 +15,10 @@ import {
 } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
-  const { user, role, demoLogin, logout, isAuthenticated } = useAuth();
+  const { user, role, logout, isAuthenticated } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // RBAC Guard: If user is not ADMIN, show access denied barrier with 1-click admin login
   if (!isAuthenticated || role !== 'ADMIN') {
     return (
       <div className="max-w-md mx-auto py-20 px-4 text-center space-y-6">
@@ -33,17 +32,6 @@ export const AdminLayout: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 bg-purple-50 border border-purple-200 rounded-2xl space-y-3">
-          <p className="text-xs font-semibold text-purple-900">
-            Switch to Admin mode to explore the full dashboard:
-          </p>
-          <button
-            onClick={() => demoLogin('ADMIN')}
-            className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2"
-          >
-            <ShieldCheck className="w-4 h-4" /> 1-Click Fast Login as Admin
-          </button>
-        </div>
 
         <Link
           to="/"

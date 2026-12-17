@@ -6,23 +6,16 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting database seeding for CommerceFlow...');
 
-  // 1. Clean up existing records
-  await prisma.inventoryLog.deleteMany();
-  await prisma.payment.deleteMany();
-  await prisma.orderItem.deleteMany();
-  await prisma.order.deleteMany();
-  await prisma.cartItem.deleteMany();
-  await prisma.cart.deleteMany();
-  await prisma.productImage.deleteMany();
-  await prisma.product.deleteMany();
-  await prisma.category.deleteMany();
-  await prisma.user.deleteMany();
-
-  console.log('🧹 Cleaned existing tables.');
-
-  // 2. Create Users
-  const adminPasswordHash = await bcrypt.hash('Admin123!', 10);
-  const customerPasswordHash = await bcrypt.hash('Password123!', 10);
+  if (process.env.NODE_ENV === 'production' || await prisma.user.count() || await prisma.category.count()) {
+    throw new Error('Seed only an empty development database');
+  }
+  const { SEED_ADMIN_PASSWORD, SEED_CUSTOMER_PASSWORD } = process.env;
+  if (!SEED_ADMIN_PASSWORD || !SEED_CUSTOMER_PASSWORD ||
+      Math.min(SEED_ADMIN_PASSWORD.length, SEED_CUSTOMER_PASSWORD.length) < 12) {
+    throw new Error('Set both seed account passwords (12+ characters)');
+  }
+  const adminPasswordHash = await bcrypt.hash(SEED_ADMIN_PASSWORD, 10);
+  const customerPasswordHash = await bcrypt.hash(SEED_CUSTOMER_PASSWORD, 10);
 
   const adminUser = await prisma.user.create({
     data: {

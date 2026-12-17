@@ -5,12 +5,10 @@ import { UserDTO, UserRole } from '@commerceflow/shared';
 interface AuthContextType {
   user: UserDTO | null;
   role: UserRole | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string, role?: UserRole) => Promise<void>;
-  demoLogin: (roleType: 'CUSTOMER' | 'ADMIN') => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -18,14 +16,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserDTO | null>(null);
-  const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Initialize auth state
   useEffect(() => {
+    localStorage.removeItem('token');
     const initAuth = async () => {
-      const savedToken = localStorage.getItem('token');
-      if (savedToken) {
         try {
           const res = await api.get('/auth/me');
           if (res.data?.user) {
@@ -33,10 +29,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         } catch {
           // Token expired or invalid
-          localStorage.removeItem('token');
-          setToken(null);
           setUser(null);
-        }
       }
       setIsLoading(false);
     };
@@ -48,45 +41,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     try {
       const res = await api.post('/auth/login', { email, password });
-      const { token: receivedToken, user: receivedUser } = res.data;
-      localStorage.setItem('token', receivedToken);
-      setToken(receivedToken);
-      setUser(receivedUser);
+      setUser(res.data.user);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const register = async (name: string, email: string, password: string, role: UserRole = 'CUSTOMER') => {
+  const register = async (name: string, email: string, password: string) => {
     setIsLoading(true);
     try {
-      const res = await api.post('/auth/register', { name, email, password, role });
-      const { token: receivedToken, user: receivedUser } = res.data;
-      localStorage.setItem('token', receivedToken);
-      setToken(receivedToken);
-      setUser(receivedUser);
+      const res = await api.post('/auth/register', { name, email, password });
+      setUser(res.data.user);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const demoLogin = async (roleType: 'CUSTOMER' | 'ADMIN') => {
-    if (roleType === 'ADMIN') {
-      await login('admin@commerceflow.com', 'Admin123!');
-    } else {
-      await login('customer@commerceflow.com', 'Password123!');
     }
   };
 
   const logout = async () => {
     try {
       await api.post('/auth/logout');
-    } catch {
-      // Ignore logout errors
-    } finally {
-      localStorage.removeItem('token');
-      setToken(null);
       setUser(null);
+    } catch {
+      window.alert('Sign out failed. Please check your connection and try again.');
     }
   };
 
@@ -95,12 +71,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         role: user ? (user.role as UserRole) : null,
-        token,
         isAuthenticated: !!user,
         isLoading,
         login,
         register,
-        demoLogin,
         logout,
       }}
     >

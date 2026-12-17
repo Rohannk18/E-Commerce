@@ -235,7 +235,7 @@ export const updateOrderStatus = async (
       }
 
       return tx.order.update({
-        where: { id: orderId },
+        where: { id: orderId, order_status: order.order_status },
         data: {
           order_status: targetStatus,
           ...(targetStatus === 'DELIVERED' && order.payment_status === 'PENDING'
@@ -326,7 +326,7 @@ export const updateStock = async (
       return;
     }
 
-    const parsedStock = parseInt(new_stock, 10);
+    const parsedStock = Number.isInteger(new_stock) && new_stock <= 1e9 ? new_stock : NaN;
     if (isNaN(parsedStock) || parsedStock < 0) {
       res.status(400).json({
         success: false,
@@ -354,7 +354,7 @@ export const updateStock = async (
 
     const difference = parsedStock - existingProduct.stock_quantity;
     const newStatus =
-      parsedStock === 0
+      existingProduct.status === 'INACTIVE' ? 'INACTIVE' : parsedStock === 0
         ? 'OUT_OF_STOCK'
         : existingProduct.status === 'OUT_OF_STOCK'
         ? 'ACTIVE'
@@ -362,7 +362,7 @@ export const updateStock = async (
 
     const [updatedProduct, log] = await prisma.$transaction([
       prisma.product.update({
-        where: { id: productId },
+        where: { id: productId, updated_at: existingProduct.updated_at },
         data: {
           stock_quantity: parsedStock,
           status: newStatus,

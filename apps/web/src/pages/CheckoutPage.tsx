@@ -17,7 +17,7 @@ import {
 
 export const CheckoutPage: React.FC = () => {
   const { cart, refreshCart } = useCart();
-  const { user, role, demoLogin } = useAuth();
+  const { user, role } = useAuth();
   const navigate = useNavigate();
 
   // Multi-step: 1 = Delivery, 2 = Review, 3 = Payment
@@ -25,23 +25,14 @@ export const CheckoutPage: React.FC = () => {
 
   // Delivery Form State
   const [shippingData, setShippingData] = useState({
-    shipping_name: user?.name || 'Rohan Sharma',
-    shipping_phone: '+91 9876543210',
-    shipping_address: 'Flat 402, Skyline Residency, Outer Ring Road',
-    shipping_city: 'Bengaluru',
-    shipping_state: 'Karnataka',
-    shipping_postal: '560103',
+    shipping_name: user?.name || '',
+    shipping_phone: '',
+    shipping_address: '',
+    shipping_city: '',
+    shipping_state: '',
+    shipping_postal: '',
   });
 
-  // Payment Method State
-  const [paymentMethod, setPaymentMethod] = useState<'CREDIT_CARD' | 'UPI' | 'COD'>('CREDIT_CARD');
-  const [cardDetails, setCardDetails] = useState({
-    cardNumber: '4242 4242 4242 4242',
-    nameOnCard: user?.name || 'Rohan Sharma',
-    expiry: '12/28',
-    cvv: '123',
-  });
-  const [upiId, setUpiId] = useState('rohan@okaxis');
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -59,17 +50,6 @@ export const CheckoutPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 bg-purple-50 border border-purple-200 rounded-2xl space-y-3">
-          <p className="text-xs font-semibold text-purple-900">
-            Switch to a Customer account to test the complete checkout & payment simulation:
-          </p>
-          <button
-            onClick={() => demoLogin('CUSTOMER')}
-            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2"
-          >
-            <ShieldCheck className="w-4 h-4" /> 1-Click Fast Login as Customer
-          </button>
-        </div>
 
         <Link
           to="/"
@@ -99,6 +79,9 @@ export const CheckoutPage: React.FC = () => {
   const handleDeliverySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (
+      !/^([+]?91)?[6-9]\d{9}$/.test(shippingData.shipping_phone.replace(/[ -]/g, '')) ||
+      !/^[1-9]\d{5}$/.test(shippingData.shipping_postal.trim()) ||
+      Object.values(shippingData).some(field => !field.trim()) ||
       !shippingData.shipping_name ||
       !shippingData.shipping_phone ||
       !shippingData.shipping_address ||
@@ -106,7 +89,7 @@ export const CheckoutPage: React.FC = () => {
       !shippingData.shipping_state ||
       !shippingData.shipping_postal
     ) {
-      setErrorMessage('Please fill in all shipping fields.');
+      setErrorMessage('Enter a complete address, Indian mobile number and six-digit PIN.');
       return;
     }
     setErrorMessage(null);
@@ -120,25 +103,21 @@ export const CheckoutPage: React.FC = () => {
     try {
       const payload = {
         ...shippingData,
-        payment_method: paymentMethod,
-        payment_details:
-          paymentMethod === 'CREDIT_CARD'
-            ? cardDetails
-            : paymentMethod === 'UPI'
-            ? { upiId }
-            : {},
+        payment_method: 'COD',
+        expected_total: cart.total,
+        expected_items: cart.items.map(({ id, quantity, product }) => ({ id, quantity, price: product.price })),
       };
 
       const res = await api.post('/orders/checkout', payload);
 
       if (res.data?.success && res.data?.order) {
-        await refreshCart();
+        void refreshCart();
         navigate(`/orders/confirmation/${res.data.order.order_number}`, {
-          state: { order: res.data.order },
+          replace: true,
         });
       }
     } catch (err: any) {
-      setErrorMessage(err.message || 'Payment simulation failed.');
+      setErrorMessage(err.message || 'Unable to confirm order. Check your orders before trying again.');
     } finally {
       setIsProcessing(false);
     }
@@ -222,8 +201,8 @@ export const CheckoutPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Full Name *</label>
-              <input
+              <label htmlFor="name" className="text-xs font-semibold text-slate-700">Full Name *</label>
+              <input id="name" autoComplete="name"
                 type="text"
                 required
                 value={shippingData.shipping_name}
@@ -235,8 +214,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Phone Number *</label>
-              <input
+              <label htmlFor="tel" className="text-xs font-semibold text-slate-700">Phone Number *</label>
+              <input id="tel" autoComplete="tel"
                 type="tel"
                 required
                 value={shippingData.shipping_phone}
@@ -248,8 +227,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Street Address *</label>
-              <input
+              <label htmlFor="street-address" className="text-xs font-semibold text-slate-700">Street Address *</label>
+              <input id="street-address" autoComplete="street-address"
                 type="text"
                 required
                 value={shippingData.shipping_address}
@@ -261,8 +240,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">City *</label>
-              <input
+              <label htmlFor="address-level2" className="text-xs font-semibold text-slate-700">City *</label>
+              <input id="address-level2" autoComplete="address-level2"
                 type="text"
                 required
                 value={shippingData.shipping_city}
@@ -274,8 +253,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">State *</label>
-              <input
+              <label htmlFor="address-level1" className="text-xs font-semibold text-slate-700">State *</label>
+              <input id="address-level1" autoComplete="address-level1"
                 type="text"
                 required
                 value={shippingData.shipping_state}
@@ -287,8 +266,8 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Postal Code (PIN) *</label>
-              <input
+              <label htmlFor="postal-code" className="text-xs font-semibold text-slate-700">Postal Code (PIN) *</label>
+              <input id="postal-code" autoComplete="postal-code"
                 type="text"
                 required
                 value={shippingData.shipping_postal}
@@ -413,191 +392,22 @@ export const CheckoutPage: React.FC = () => {
         </div>
       )}
 
-      {/* STEP 3: Fake Payment Simulation */}
+      {/* STEP 3: Payment */}
       {currentStep === 3 && (
         <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900">
-                Step 3: Simulated Payment Gateway
+                Step 3: Confirm your order
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Test checkout transactions in a safe sandbox simulation
+                Review the amount due at delivery
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
-              <Lock className="w-3.5 h-3.5" /> 100% Sandbox Simulation
+              <Lock className="w-3.5 h-3.5" /> Cash on delivery
             </span>
           </div>
-
-          {/* Payment Method Selector Tabs */}
-          <div className="grid grid-cols-3 gap-3">
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('CREDIT_CARD')}
-              className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 ${
-                paymentMethod === 'CREDIT_CARD'
-                  ? 'border-indigo-600 bg-indigo-50/50 text-indigo-700 font-bold ring-2 ring-indigo-200'
-                  : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-              }`}
-            >
-              <CreditCard className="w-5 h-5 text-indigo-600" />
-              <span className="text-xs">Fake Card</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('UPI')}
-              className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 ${
-                paymentMethod === 'UPI'
-                  ? 'border-indigo-600 bg-indigo-50/50 text-indigo-700 font-bold ring-2 ring-indigo-200'
-                  : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-              }`}
-            >
-              <QrCode className="w-5 h-5 text-purple-600" />
-              <span className="text-xs">UPI Simulation</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaymentMethod('COD')}
-              className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 ${
-                paymentMethod === 'COD'
-                  ? 'border-indigo-600 bg-indigo-50/50 text-indigo-700 font-bold ring-2 ring-indigo-200'
-                  : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-              }`}
-            >
-              <Truck className="w-5 h-5 text-emerald-600" />
-              <span className="text-xs">Cash on Delivery</span>
-            </button>
-          </div>
-
-          {/* Credit Card Inputs with Quick Preset Buttons */}
-          {paymentMethod === 'CREDIT_CARD' && (
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700">Test Card Presets:</span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCardDetails({
-                        cardNumber: '4242 4242 4242 4242',
-                        nameOnCard: 'Rohan Sharma',
-                        expiry: '12/28',
-                        cvv: '123',
-                      })
-                    }
-                    className="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-semibold transition"
-                  >
-                    ✓ Fill Success Card
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCardDetails({
-                        cardNumber: '4000 0000 0000 0000',
-                        nameOnCard: 'Test Declined',
-                        expiry: '12/28',
-                        cvv: '000',
-                      })
-                    }
-                    className="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-semibold transition"
-                  >
-                    ✕ Fill Fail Card
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div>
-                  <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                    Card Number
-                  </label>
-                  <input
-                    type="text"
-                    value={cardDetails.cardNumber}
-                    onChange={(e) =>
-                      setCardDetails({ ...cardDetails, cardNumber: e.target.value })
-                    }
-                    className="w-full p-2.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                      Expiry Date
-                    </label>
-                    <input
-                      type="text"
-                      value={cardDetails.expiry}
-                      onChange={(e) =>
-                        setCardDetails({ ...cardDetails, expiry: e.target.value })
-                      }
-                      className="w-full p-2.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                      CVV
-                    </label>
-                    <input
-                      type="password"
-                      maxLength={4}
-                      value={cardDetails.cvv}
-                      onChange={(e) =>
-                        setCardDetails({ ...cardDetails, cvv: e.target.value })
-                      }
-                      className="w-full p-2.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* UPI Simulation */}
-          {paymentMethod === 'UPI' && (
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-700">UPI Presets:</span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setUpiId('rohan@okaxis')}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-semibold transition"
-                  >
-                    ✓ Success UPI
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUpiId('fail@upi')}
-                    className="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-semibold transition"
-                  >
-                    ✕ Fail UPI
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                  Virtual Payment Address (VPA / UPI ID)
-                </label>
-                <input
-                  type="text"
-                  value={upiId}
-                  onChange={(e) => setUpiId(e.target.value)}
-                  placeholder="username@bank"
-                  className="w-full p-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Cash on Delivery Notice */}
-          {paymentMethod === 'COD' && (
             <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs space-y-1">
               <p className="font-bold flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -607,7 +417,6 @@ export const CheckoutPage: React.FC = () => {
                 You will pay ₹{cart.total.toLocaleString('en-IN')} in cash when our courier partner delivers your package.
               </p>
             </div>
-          )}
 
           {/* Checkout Final Trigger */}
           <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
@@ -627,12 +436,12 @@ export const CheckoutPage: React.FC = () => {
               {isProcessing ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  <span>Processing Transaction...</span>
+                  <span>Placing order...</span>
                 </>
               ) : (
                 <>
                   <Lock className="w-4 h-4" />
-                  <span>Pay ₹{cart.total.toLocaleString('en-IN')} & Place Order</span>
+                  <span>Place order · ₹{cart.total.toLocaleString('en-IN')}</span>
                 </>
               )}
             </button>

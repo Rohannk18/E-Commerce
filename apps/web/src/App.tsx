@@ -4,7 +4,6 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { DemoHelperBar } from './components/common/DemoHelperBar';
 import { CartDrawer } from './components/cart/CartDrawer';
 
 // Customer Pages
@@ -30,7 +29,6 @@ import { AdminCustomers } from './pages/admin/AdminCustomers';
 const StorefrontLayout: React.FC = () => {
   return (
     <div className="flex flex-col min-h-screen">
-      <DemoHelperBar />
       <Navbar />
       <CartDrawer />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">

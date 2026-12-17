@@ -32,13 +32,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     if (isOutOfStock) return;
 
     if (!isAuthenticated) {
-      setErrorToast('Please sign in or use Demo Fast-Login to add items to cart.');
+      setErrorToast('Please sign in to add items to cart.');
       setTimeout(() => setErrorToast(null), 3000);
       return;
     }
 
     if (isAdmin) {
-      setErrorToast('Admins cannot purchase for themselves. Use Demo Customer to test shopping.');
+      setErrorToast('Admins cannot purchase for themselves.');
       setTimeout(() => setErrorToast(null), 4000);
       return;
     }

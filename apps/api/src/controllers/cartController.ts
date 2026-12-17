@@ -127,7 +127,7 @@ export const addToCart = async (
     const { productId, quantity = 1 } = req.body;
 
     const parsedProductId = parseInt(productId, 10);
-    const parsedQuantity = parseInt(quantity, 10);
+    const parsedQuantity = Number.isSafeInteger(quantity) ? quantity : NaN;
 
     if (isNaN(parsedProductId) || isNaN(parsedQuantity) || parsedQuantity < 1) {
       res.status(400).json({
@@ -217,7 +217,7 @@ export const updateCartItem = async (
     const itemId = parseInt(req.params.id, 10);
     const { quantity } = req.body;
 
-    const parsedQuantity = parseInt(quantity, 10);
+    const parsedQuantity = Number.isSafeInteger(quantity) ? quantity : NaN;
     if (isNaN(itemId) || isNaN(parsedQuantity) || parsedQuantity < 1) {
       res.status(400).json({
         success: false,

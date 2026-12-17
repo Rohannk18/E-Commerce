@@ -24,7 +24,7 @@ export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addToCart } = useCart();
-  const { isAuthenticated, role, demoLogin } = useAuth();
+  const { isAuthenticated, role } = useAuth();
 
   const [product, setProduct] = useState<ProductDTO | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<ProductDTO[]>([]);
@@ -122,7 +122,7 @@ export const ProductDetailPage: React.FC = () => {
   const handleAddToCart = async () => {
     if (isOutOfStock) return;
     if (!isAuthenticated) {
-      setErrorToast('Please sign in or use Demo Fast-Login to add items to cart.');
+      setErrorToast('Please sign in to add items to cart.');
       setTimeout(() => setErrorToast(null), 3000);
       return;
     }
@@ -287,15 +287,9 @@ export const ProductDetailPage: React.FC = () => {
                 Admin Mode Active
               </div>
               <p className="text-[11px] text-purple-700">
-                Administrators manage store inventory & delivery pipelines and cannot purchase products. To test customer checkout, switch to a Customer account:
+                Administrators manage store inventory & delivery pipelines and cannot purchase products.
               </p>
               <div className="flex items-center gap-2 pt-1">
-                <button
-                  onClick={() => demoLogin('CUSTOMER')}
-                  className="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition shadow-sm"
-                >
-                  <UserCheck className="w-3.5 h-3.5" /> Switch to Demo Customer
-                </button>
                 <Link
                   to="/admin/products"
                   className="px-3 py-1.5 bg-white border border-purple-200 hover:bg-purple-100 text-purple-800 rounded-lg text-xs font-semibold flex items-center gap-1 transition"

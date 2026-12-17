@@ -17,19 +17,12 @@ import {
   Zap,
 } from 'lucide-react';
 
-const DEFAULT_CATEGORIES: CategoryDTO[] = [
-  { id: 1, name: 'Audio & Headphones', slug: 'audio-headphones', description: '', created_at: '' },
-  { id: 2, name: 'Laptops & Computers', slug: 'laptops-computers', description: '', created_at: '' },
-  { id: 3, name: 'Mobile & Smartphones', slug: 'mobile-smartphones', description: '', created_at: '' },
-  { id: 4, name: 'Powerbanks & Charging', slug: 'powerbanks-charging', description: '', created_at: '' },
-  { id: 5, name: 'Smart Wearables', slug: 'smart-wearables', description: '', created_at: '' },
-  { id: 6, name: 'Gaming Gear', slug: 'gaming-gear', description: '', created_at: '' },
-];
+
 
 export const AdminProducts: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState<ProductDTO[]>([]);
-  const [categories, setCategories] = useState<CategoryDTO[]>(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState<CategoryDTO[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedCat, setSelectedCat] = useState('');
@@ -125,7 +118,7 @@ export const AdminProducts: React.FC = () => {
 
   const handleOpenAddModal = () => {
     setEditingProduct(null);
-    const activeCats = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+    const activeCats = categories;
     setFormData({
       name: '',
       description: '',
@@ -157,14 +150,18 @@ export const AdminProducts: React.FC = () => {
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const activeCats = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+      const activeCats = categories;
+      if (!activeCats.length) throw new Error('Create a category before adding products.');
       const parsedCatId = parseInt(formData.category_id || activeCats[0]?.id?.toString() || '1', 10) || 1;
 
+      if (!formData.stock_quantity.trim() || !Number.isInteger(Number(formData.stock_quantity))) {
+        throw new Error('Enter a whole number for stock.');
+      }
       const payload: any = {
         name: formData.name.trim(),
         description: formData.description.trim() || formData.name.trim(),
-        price: parseFloat(formData.price) || 999,
-        stock_quantity: parseInt(formData.stock_quantity, 10) || 10,
+        price: Number(formData.price),
+        stock_quantity: Number(formData.stock_quantity),
         sku: formData.sku.trim() || generateRandomSKU(),
         category_id: parsedCatId,
         status: formData.status,
@@ -204,7 +201,7 @@ export const AdminProducts: React.FC = () => {
     }
   };
 
-  const activeCategories = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+  const activeCategories = categories;
 
   return (
     <div className="space-y-6">

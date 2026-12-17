@@ -5,15 +5,14 @@ import { ShoppingBag, Lock, Mail, User, ShieldCheck, UserCheck, AlertCircle } fr
 
 export const AuthPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/';
+  const redirect = searchParams.get('redirect')?.match(/^\/(?![\/\\])[^\\]*$/)?.[0] || '/';
   const navigate = useNavigate();
-  const { login, register, demoLogin } = useAuth();
+  const { login, register } = useAuth();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'CUSTOMER' | 'ADMIN'>('CUSTOMER');
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,24 +26,11 @@ export const AuthPage: React.FC = () => {
       if (mode === 'login') {
         await login(email, password);
       } else {
-        await register(name, email, password, role);
+        await register(name, email, password);
       }
       navigate(redirect);
     } catch (err: any) {
       setError(err.message || 'Authentication failed.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleQuickDemo = async (demoRole: 'CUSTOMER' | 'ADMIN') => {
-    setError(null);
-    setIsLoading(true);
-    try {
-      await demoLogin(demoRole);
-      navigate(redirect);
-    } catch (err: any) {
-      setError(err.message || 'Demo login failed.');
     } finally {
       setIsLoading(false);
     }
@@ -66,33 +52,6 @@ export const AuthPage: React.FC = () => {
             ? 'Sign in to access your orders and checkout'
             : 'Create an account to start shopping'}
         </p>
-      </div>
-
-      {/* Demo Quick-Fill Card */}
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 space-y-2">
-        <span className="text-[11px] font-bold text-indigo-900 block">
-          ⚡ 1-Click Portfolio Demo Sign-In:
-        </span>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('CUSTOMER')}
-            disabled={isLoading}
-            className="p-2 rounded-xl bg-white hover:bg-slate-50 border border-indigo-200 text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition"
-          >
-            <UserCheck className="w-3.5 h-3.5 text-indigo-500" />
-            Customer Demo
-          </button>
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('ADMIN')}
-            disabled={isLoading}
-            className="p-2 rounded-xl bg-white hover:bg-slate-50 border border-purple-200 text-purple-700 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-purple-500" />
-            Admin Demo
-          </button>
-        </div>
       </div>
 
       {/* Main Auth Card */}
@@ -171,10 +130,12 @@ export const AuthPage: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700">Password</label>
+            <label className="text-xs font-semibold text-slate-700">Password {mode === 'register' && '(10+ characters)'}</label>
             <div className="relative">
               <input
                 type="password"
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                minLength={mode === 'register' ? 10 : undefined}
                 required
                 placeholder="••••••••"
                 value={password}
@@ -184,20 +145,6 @@ export const AuthPage: React.FC = () => {
               <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
             </div>
           </div>
-
-          {mode === 'register' && (
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700">Role Registration</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as 'CUSTOMER' | 'ADMIN')}
-                className="w-full p-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-              >
-                <option value="CUSTOMER">Customer (Default)</option>
-                <option value="ADMIN">Admin (Full Control Access)</option>
-              </select>
-            </div>
-          )}
 
           <button
             type="submit"

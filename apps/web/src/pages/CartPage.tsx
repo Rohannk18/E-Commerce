@@ -199,7 +199,7 @@ export const CartPage: React.FC = () => {
 
           <div className="flex items-center justify-center gap-1.5 text-slate-400 text-[11px] pt-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            Atomic Inventory Concurrency Guaranteed
+            Availability checked at checkout
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Request, Response, NextFunction } from 'express';
 import prisma from '../config/prisma';
 import { canTransitionOrderStatus } from '@commerceflow/shared';
@@ -27,30 +28,27 @@ export const checkoutOrder = async (
       shipping_city,
       shipping_state,
       shipping_postal,
-      payment_method, // "CREDIT_CARD" | "UPI" | "COD"
-      payment_details, // card details or UPI ID or simulation flags
+      payment_method, expected_total,
     } = req.body;
 
     // 1. Validate shipping fields
     if (
-      !shipping_name ||
-      !shipping_phone ||
-      !shipping_address ||
-      !shipping_city ||
-      !shipping_state ||
-      !shipping_postal
+      [shipping_name, shipping_phone, shipping_address, shipping_city, shipping_state, shipping_postal]
+        .some(v => typeof v !== 'string' || !v.trim() || v.length > 250) ||
+      !/^[1-9]\d{5}$/.test(shipping_postal.trim()) ||
+      !/^(?:\+?91)?[6-9]\d{9}$/.test(shipping_phone.replace(/[ -]/g, ''))
     ) {
       res.status(400).json({
         success: false,
-        message: 'All shipping details (name, phone, address, city, state, postal code) are required.',
+        message: 'Enter a complete address, Indian mobile number and six-digit PIN.',
       });
       return;
     }
 
-    if (!['CREDIT_CARD', 'UPI', 'COD'].includes(payment_method)) {
+    if (payment_method !== 'COD' || req.body.payment_details !== undefined) {
       res.status(400).json({
         success: false,
-        message: 'Invalid payment method. Allowed: CREDIT_CARD, UPI, COD.',
+        message: 'Only cash on delivery is available.',
       });
       return;
     }
@@ -83,7 +81,7 @@ export const checkoutOrder = async (
     let subtotal = 0;
     for (const item of cart.items) {
       const product = item.product;
-      if (product.status === 'INACTIVE') {
+      if (product.status !== 'ACTIVE' || product.price <= 0 || item.quantity <= 0) {
         res.status(400).json({
           success: false,
           message: `Product '${product.name}' is no longer available.`,
@@ -103,55 +101,34 @@ export const checkoutOrder = async (
     const shipping_fee = subtotal > 999 ? 0 : 50;
     const total_amount = parseFloat((subtotal + shipping_fee).toFixed(2));
 
-    // 4. Simulate Payment Gateway
-    let paymentSuccess = true;
-    let paymentFailureReason = '';
-
-    if (payment_method === 'CREDIT_CARD') {
-      const cardNumber = payment_details?.cardNumber?.replace(/\s/g, '') || '';
-      // Simulate failure if card number ends in 0000 or includes 'FAIL' or explicit flag
-      if (
-        cardNumber.endsWith('0000') ||
-        payment_details?.simulateFailure === true ||
-        payment_details?.cvv === '000'
-      ) {
-        paymentSuccess = false;
-        paymentFailureReason = 'Card payment declined: Insufficient funds or invalid card test simulator.';
-      }
-    } else if (payment_method === 'UPI') {
-      const upiId = payment_details?.upiId?.toLowerCase() || '';
-      if (upiId.includes('fail') || payment_details?.simulateFailure === true) {
-        paymentSuccess = false;
-        paymentFailureReason = 'UPI transaction failed: Bank simulator rejected transaction.';
-      }
-    }
-
-    // If simulated payment failed, return error without deducting inventory
-    if (!paymentSuccess) {
-      res.status(402).json({
-        success: false,
-        message: paymentFailureReason || 'Payment failed. Please try a different payment method.',
-        payment_status: 'FAILED',
-      });
+    const reviewed = req.body.expected_items;
+    if (!Array.isArray(reviewed) || reviewed.length !== cart.items.length ||
+        !cart.items.every(row => reviewed.some(item => item?.id === row.id &&
+          item.quantity === row.quantity && item.price === row.product.price)) ||
+        expected_total !== total_amount) {
+      res.status(409).json({ success: false, message: 'Cart changed. Refresh your cart and review the new total.' });
       return;
     }
-
-    const transactionReference = `TXN-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const orderNumber = `CF-${Date.now().toString().slice(-6)}${Math.floor(100 + Math.random() * 900)}`;
-
-    const paymentStatus = payment_method === 'COD' ? 'PENDING' : 'PAID';
-    // Order status starts at PENDING so that Admin reviews and updates the delivery pipeline
+    const transactionReference = randomUUID();
+    const orderNumber = 'CF-' + randomUUID();
+    const paymentStatus = 'PENDING';
     const orderStatus = 'PENDING';
 
     // 5. Execute DB Transaction (Atomic Concurrency Protection)
     const result = await prisma.$transaction(async (tx) => {
-      // Re-verify stock inside transaction to prevent race conditions
+      // Claim precisely the reviewed rows. Any stale snapshot rolls back the transaction.
+      const claimed = await tx.cartItem.deleteMany({
+        where: { cart_id: cart.id, OR: cart.items.map(({ id, quantity, product_id }) => ({ id, quantity, product_id })) },
+      });
+      if (claimed.count !== cart.items.length || await tx.cartItem.count({ where: { cart_id: cart.id } })) {
+        throw new Error('Stock conflict: Cart changed. Refresh your cart.');
+      }
       for (const item of cart.items) {
         const freshProduct = await tx.product.findUnique({
           where: { id: item.product_id },
         });
 
-        if (!freshProduct || freshProduct.stock_quantity < item.quantity) {
+        if (!freshProduct || freshProduct.status !== "ACTIVE" || freshProduct.price !== item.product.price || freshProduct.stock_quantity < item.quantity) {
           throw new Error(
             `Stock conflict: '${freshProduct?.name || 'Product'}' only has ${freshProduct?.stock_quantity || 0} units left.`
           );
@@ -220,11 +197,6 @@ export const checkoutOrder = async (
           items: true,
           payments: true,
         },
-      });
-
-      // Clear Cart
-      await tx.cartItem.deleteMany({
-        where: { cart_id: cart.id },
       });
 
       return newOrder;
@@ -396,7 +368,7 @@ export const cancelOrder = async (
       }
 
       return tx.order.update({
-        where: { id: orderId },
+        where: { id: orderId, order_status: order.order_status },
         data: { order_status: 'CANCELLED' },
         include: { items: true, payments: true },
       });

@@ -7,16 +7,30 @@ import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  res.set('X-Content-Type-Options', 'nosniff');
+  const origin = req.get('origin');
+  if (origin && origin !== config.frontendUrl && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    res.status(403).json({ success: false, message: 'Origin denied' });
+    return;
+  }
+  next();
+});
 app.use(
   cors({
-    origin: [config.frontendUrl, 'http://localhost:5173', 'http://localhost:3000'],
+    origin: config.frontendUrl,
     credentials: true,
   })
 );
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '64kb' }));
 app.use(cookieParser());
+app.use((req, res, next) => {
+  if (req.body === undefined) req.body = {};
+  next();
+});
 
 // Request logger for development
 if (config.nodeEnv === 'development') {

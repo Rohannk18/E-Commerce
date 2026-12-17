@@ -11,9 +11,11 @@ export const register = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (typeof name !== 'string' || !name.trim() || name.length > 100 ||
+        typeof email !== 'string' || email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) ||
+        typeof password !== 'string') {
       res.status(400).json({
         success: false,
         message: 'Name, email, and password are required.',
@@ -21,10 +23,10 @@ export const register = async (
       return;
     }
 
-    if (password.length < 6) {
+    if (password.length < 10 || Buffer.byteLength(password) > 72) {
       res.status(400).json({
         success: false,
-        message: 'Password must be at least 6 characters long.',
+        message: 'Password must be at least 10 characters and at most 72 bytes.',
       });
       return;
     }
@@ -42,7 +44,7 @@ export const register = async (
     }
 
     const password_hash = await bcrypt.hash(password, 10);
-    const assignedRole: UserRole = role === 'ADMIN' ? 'ADMIN' : 'CUSTOMER';
+    const assignedRole: UserRole = 'CUSTOMER';
 
     const user = await prisma.user.create({
       data: {
@@ -79,7 +81,6 @@ export const register = async (
     res.status(201).json({
       success: true,
       message: 'Account registered successfully.',
-      token,
       user,
     });
   } catch (error) {
@@ -95,7 +96,7 @@ export const login = async (
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !password) {
       res.status(400).json({
         success: false,
         message: 'Email and password are required.',
@@ -150,7 +151,6 @@ export const login = async (
     res.status(200).json({
       success: true,
       message: 'Login successful.',
-      token,
       user: {
         id: user.id,
         name: user.name,

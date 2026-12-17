@@ -6,14 +6,14 @@ import {
   updateProduct,
   deleteProduct,
 } from '../controllers/productController';
-import { authenticateUser } from '../middleware/auth';
+import { authenticateUser, optionalAuth } from '../middleware/auth';
 import { requireRole } from '../middleware/rbac';
 
 const router = Router();
 
 // Public routes
-router.get('/', getProducts);
-router.get('/:id', getProductById);
+router.get('/', optionalAuth, getProducts);
+router.get('/:id', optionalAuth, getProductById);
 
 // Admin-protected routes
 router.post('/', authenticateUser, requireRole('ADMIN'), createProduct);
