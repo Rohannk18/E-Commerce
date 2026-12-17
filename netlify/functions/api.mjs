@@ -1,25 +1,27 @@
 import { preview } from '../lib/preview.mjs';
-import { getConnectionString } from '@netlify/database';
+import { getDatabase } from '@netlify/database';
 import serverless from 'serverless-http';
-import prisma from '@prisma/client';
+
 
 let ready;
 async function initialize() {
-  const url = new URL(getConnectionString());
+  const database = getDatabase();
+  const url = new URL(database.connectionString);
   url.searchParams.set('connection_limit', '2');
   url.searchParams.set('pgbouncer', 'true');
-  process.env.DATABASE_URL = url.href;
   process.env.NODE_ENV = 'production';
   process.env.FRONTEND_URL = process.env.URL || 'https://ecommerce187.netlify.app';
   process.env.COMMERCE_FUNCTION = 'true';
-  if (!process.env.JWT_SECRET) {
-    const client = new prisma.PrismaClient({ datasourceUrl: url.href });
-    try {
-      const [key] = await client.$queryRaw`SELECT secret FROM "StoreSigningKey" WHERE id = 1`;
-      process.env.JWT_SECRET = key.secret;
-    } finally {
-      await client.$disconnect();
-    }
+  // Use Netlify's driver for the bootstrap query so it uses the site's search path.
+  try {
+    const { rows: [key] } = await database.pool.query(
+      'SELECT secret, current_schema() AS namespace FROM "StoreSigningKey" WHERE id = 1'
+    );
+    process.env.JWT_SECRET ||= key.secret;
+    if (key.namespace) url.searchParams.set('schema', key.namespace);
+    process.env.DATABASE_URL = url.href;
+  } finally {
+    await database.pool.end();
   }
   const { default: app } = await import('../../apps/api/dist/server.js');
   return serverless(app);
@@ -56,7 +58,10 @@ export default async function handler(request, context) {
       const fallback = preview(path, url.searchParams);
       if (fallback) return fallback;
     }
-    const reason = !process.env.NETLIFY_DB_URL ? 'database-unconfigured'
+    const reason = error.code === '42P01' ? 'migration-missing'
+      : error.code === '42501' ? 'database-permissions'
+      : /^[0-9A-Z]{5}$/.test(error.code) ? error.code
+      : !process.env.NETLIFY_DB_URL ? 'database-unconfigured'
       : /^P[0-9]{4}$/.test(error.code || error.errorCode) ? error.code || error.errorCode
       : error.name === 'PrismaClientInitializationError' ? 'client-initialization' : 'startup';
     return Response.json({ success: false, ...(path === '/api/health' ? { reason } : {}),
