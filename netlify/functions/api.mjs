@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { signingKey } from '../lib/bootstrap.mjs';
 import { preview } from '../lib/preview.mjs';
 import { getDatabase } from '@netlify/database';
@@ -10,19 +11,20 @@ async function initialize() {
   const url = new URL(database.connectionString);
   url.searchParams.set('connection_limit', '2');
   url.searchParams.set('pgbouncer', 'true');
-  process.env.NODE_ENV = 'production';
-  process.env.FRONTEND_URL = process.env.URL || 'https://ecommerce187.netlify.app';
+  Object.assign(process.env, { NODE_ENV: 'production' });
+  process.env.FRONTEND_URL = 'https://ecommerce187.netlify.app';
   process.env.COMMERCE_FUNCTION = 'true';
   // Use Netlify's driver for the bootstrap query so it uses the site's search path.
   try {
     const key = await signingKey(database.pool);
-    process.env.JWT_SECRET ||= key.secret;
+    process.env.JWT_SECRET = key.secret;
     if (key.namespace) url.searchParams.set('schema', key.namespace);
     process.env.DATABASE_URL = url.href;
   } finally {
     await database.pool.end();
   }
-  const { default: app } = await import('../../apps/api/dist/server.js');
+  const requireApp = createRequire(import.meta.url);
+  const app = requireApp(process.cwd() + '/apps/api/dist/server.js');
   return serverless(app);
 }
 
@@ -62,7 +64,7 @@ export default async function handler(request, context) {
       : /^[0-9A-Z]{5}$/.test(error.code) ? error.code
       : !process.env.NETLIFY_DB_URL ? 'database-unconfigured'
       : /^P[0-9]{4}$/.test(error.code || error.errorCode) ? error.code || error.errorCode
-      : error.name === 'PrismaClientInitializationError' ? 'client-initialization' : 'startup';
+      : error.name === 'PrismaClientInitializationError' ? 'client-initialization' : ['ENOENT','MODULE_NOT_FOUND','ERR_REQUIRE_ESM'].includes(error.code) ? error.code : error.name === 'TypeError' ? 'adapter' : 'startup';
     return Response.json({ success: false, ...(path === '/api/health' ? { reason } : {}),
       message: 'Sign-in and ordering are temporarily unavailable.' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } });
